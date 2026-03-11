@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Capital Runners Gandhinagar</title>
+  <meta name="description" content="Learn about Capital Runners Gandhinagar, Gandhinagar's first organised running community. Our mission, vision, and the passionate team behind CRG.">
+  <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* About Page Specific Styles */
+    .page-hero {
+      min-height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: var(--nav-height);
+      background: var(--gradient-hero);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(233,30,99,0.1) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+      border-radius: 50%;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(124,77,255,0.08) 0%, transparent 70%);
+      bottom: -100px;
+      left: -100px;
+      border-radius: 50%;
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 1;
+      animation: fade-in-up 0.8s ease;
+    }
+    .page-hero .label {
+      font-family: var(--font-accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+    .page-hero h1 {
+      margin-bottom: var(--space-md);
+    }
+    .page-hero p {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+
+    /* Mission / Vision Grid */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+    }
+    .mv-card {
+      padding: var(--space-xl);
+      border-radius: var(--radius-xl);
+      position: relative;
+      overflow: hidden;
+    }
+    .mv-card.mission {
+      background: linear-gradient(135deg, rgba(233,30,99,0.1) 0%, rgba(233,30,99,0.02) 100%);
+      border: 1px solid rgba(233,30,99,0.15);
+    }
+    .mv-card.vision {
+      background: linear-gradient(135deg, rgba(124,77,255,0.1) 0%, rgba(124,77,255,0.02) 100%);
+      border: 1px solid rgba(124,77,255,0.15);
+    }
+    .mv-card .mv-icon {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-md);
+    }
+    .mv-card h3 {
+      margin-bottom: var(--space-sm);
+      font-size: 1.4rem;
+    }
+
+    /* Team Section */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+    }
+    .team-card {
+      text-align: center;
+      padding: var(--space-lg);
+      border-radius: var(--radius-lg);
+      background: var(--gradient-card);
+      border: 1px solid var(--bg-glass-border);
+      transition: var(--transition-base);
+    }
+    .team-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,0.15);
+      box-shadow: var(--shadow-lg);
+    }
+    .team-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin: 0 auto var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+    }
+    .team-card:nth-child(1) .team-avatar { background: linear-gradient(135deg, #E91E63, #C2185B); }
+    .team-card:nth-child(2) .team-avatar { background: linear-gradient(135deg, #7C4DFF, #651FFF); }
+    .team-card:nth-child(3) .team-avatar { background: linear-gradient(135deg, #00E5FF, #0091EA); }
+    .team-card:nth-child(4) .team-avatar { background: linear-gradient(135deg, #FF6D00, #E65100); }
+    .team-card:nth-child(5) .team-avatar { background: linear-gradient(135deg, #00E676, #00C853); }
+    .team-card:nth-child(6) .team-avatar { background: linear-gradient(135deg, #FF4081, #F50057); }
+    .team-card:nth-child(7) .team-avatar { background: linear-gradient(135deg, #B388FF, #7C4DFF); }
+    .team-card:nth-child(8) .team-avatar { background: linear-gradient(135deg, #00BCD4, #0097A7); }
+    .team-card:nth-child(9) .team-avatar { background: linear-gradient(135deg, #FFD740, #FFC400); }
+    .team-card h4 {
+      margin-bottom: 0.3rem;
+    }
+    .team-card .role {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .mv-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <img src="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png" alt="CRG Logo" class="loader-logo">
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        <img src="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png" alt="CRG Logo">
+        <div class="nav-brand-text">Capital Runners<span>Gandhinagar</span></div>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="events.html">Events</a>
+        <a href="blog.html">Blog</a>
+        <a href="collaborate.html">Collaborate</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://wa.me/919227157567?text=Hello" target="_blank" class="nav-cta"><i class="fab fa-whatsapp"></i> Join Now</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <span class="label">About Us</span>
+      <h1>Our <span class="text-gradient">Story</span></h1>
+      <p>We are Gandhinagar's first organised, timetable-driven running community — built by runners, for runners.</p>
+    </div>
+  </section>
+
+  <!-- About Content -->
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-container reveal-left">
+          <div class="about-image-main">
+            <img src="https://static.wixstatic.com/media/35336a_055621b77e814154afbfa419926ee143~mv2.jpg" alt="CRG Community" loading="lazy">
+          </div>
+          <div class="about-image-float">
+            <img src="https://static.wixstatic.com/media/35336a_f23b0231f5544828af0d6fefbff84ec9~mv2.jpg" alt="CRG Training" loading="lazy">
+          </div>
+        </div>
+        <div class="about-content reveal-right">
+          <h2>More Than a <span class="text-gradient">Run Club</span></h2>
+          <p>What began with just four passionate enthusiasts has grown organically into a thriving community of active members. United by discipline, consistency, and a love for running, we train together, support each other, and make fitness a shared lifestyle rather than a solitary pursuit.</p>
+          <p>Join us to embrace your love for running, define your goals, and make a positive impact in your life and the community around you.</p>
+          <a href="https://wa.me/919227157567?text=Hello" target="_blank" class="btn btn-primary magnetic" style="margin-top:var(--space-md);">
+            <i class="fab fa-whatsapp btn-icon"></i> Join Us Today
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="section" style="background: var(--bg-section);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">What Drives Us</span>
+        <h2>Mission & <span class="text-gradient">Vision</span></h2>
+      </div>
+      <div class="mv-grid stagger-children">
+        <div class="mv-card mission card-shine">
+          <div class="mv-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>At Capital Runners Gandhinagar, our mission is to provide a supportive and inclusive environment for runners of all levels to thrive and achieve their fitness goals.</p>
+        </div>
+        <div class="mv-card vision card-shine">
+          <div class="mv-icon">🌟</div>
+          <h3>Our Vision</h3>
+          <p>Our vision is to create a vibrant community of individuals passionate about running, promoting a healthy and active lifestyle for everyone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">ExCom Force</span>
+        <h2>Our <span class="text-gradient">Leadership</span></h2>
+        <p>A powerhouse of strategic thinkers and bold leaders driving our mission with clarity and confidence.</p>
+      </div>
+      <div class="team-grid stagger-children">
+        <div class="team-card card-shine">
+          <div class="team-avatar">MR</div>
+          <h4>Mr. Radhakrishnan</h4>
+          <div class="role">President</div>
+        </div>
+        <div class="team-card card-shine">
+          <div class="team-avatar">FF</div>
+          <h4>Fiona Fernandes</h4>
+          <div class="role">VP - Membership</div>
+        </div>
+        <div class="team-card card-shine">
+          <div class="team-avatar">BM</div>
+          <h4>Babu Menon</h4>
+          <div class="role">VP - Finance</div>
+        </div>
+        <div class="team-card card-shine">
+          <div class="team-avatar">BD</div>
+          <h4>Babulnath Dave</h4>
+          <div class="role">VP - Administration</div>
+        </div>
+        <div class="team-card card-shine">
+          <div class="team-avatar">NP</div>
+          <h4>Nikesh Parmar</h4>
+          <div class="role">VP - Event Management</div>
+        </div>
+        <div class="team-card card-shine">
+          <div class="team-avatar">M</div>
+          <h4>Mayanka</h4>
+          <div class="role">VP - Marketing</div>
+        </div>
+        <div class="team-card card-shine">
+          <div class="team-avatar">SG</div>
+          <h4>Sunil Gangwani</h4>
+          <div class="role">VP - Innovations</div>
+        </div>
+        <div class="team-card card-shine">
+          <div class="team-avatar">SI</div>
+          <h4>Shyam Ingle</h4>
+          <div class="role">VP - Logistics</div>
+        </div>
+        <div class="team-card card-shine">
+          <div class="team-avatar">SV</div>
+          <h4>Sushil Verma</h4>
+          <div class="role">VP - Public Relations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png" alt="CRG Logo">
+          <p>Gandhinagar's first organised running community. Perspire &amp; Inspire.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/profile.php?id=61558699561182" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/capital_runners_gandhinagar/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/capital-runners-gandhinagar-5964693b2/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Quick Links</h4><a href="about.html">About Us</a><a href="gallery.html">Gallery</a><a href="events.html">Events</a><a href="blog.html">Blog</a></div>
+        <div class="footer-col"><h4>More</h4><a href="collaborate.html">Collaborate</a><a href="contact.html">Contact Us</a><a href="fuel-calculator.html">Fuel Calculator</a></div>
+        <div class="footer-col footer-contact"><h4>Get In Touch</h4><a href="mailto:capitalrunnersgnr@gmail.com"><span class="icon"><i class="fas fa-envelope"></i></span>capitalrunnersgnr@gmail.com</a><a href="https://wa.me/919227157567?text=Hello" target="_blank"><span class="icon"><i class="fab fa-whatsapp"></i></span>+91 92271-57567</a></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span class="current-year">2025</span> Capital Runners Gandhinagar.</p>
+        <p>Designed with ❤️ by CRG Web Team</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/919227157567?text=Hello" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+  <button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

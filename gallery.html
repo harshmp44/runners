@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Capital Runners Gandhinagar</title>
+  <meta name="description" content="Browse photos and videos from Capital Runners Gandhinagar — training sessions, community events, marathons, and celebrations.">
+  <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .page-hero{min-height:50vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:var(--nav-height);background:var(--gradient-hero);position:relative;overflow:hidden}
+    .page-hero::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(124,77,255,0.1) 0%,transparent 70%);top:-200px;left:-200px;border-radius:50%}
+    .page-hero-content{position:relative;z-index:1;animation:fade-in-up .8s ease}
+    .page-hero .label{font-family:var(--font-accent);font-size:.85rem;font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:3px;margin-bottom:var(--space-sm);display:block}
+
+    .gallery-filters{display:flex;align-items:center;justify-content:center;gap:var(--space-sm);margin-bottom:var(--space-xl);flex-wrap:wrap}
+    .filter-btn{padding:.6rem 1.4rem;border-radius:var(--radius-full);font-size:.85rem;font-weight:600;color:var(--text-secondary);background:var(--bg-glass);border:1px solid var(--bg-glass-border);cursor:pointer;transition:var(--transition-base)}
+    .filter-btn.active,.filter-btn:hover{background:var(--gradient-primary);color:white;border-color:transparent}
+
+    .full-gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:var(--space-sm)}
+    .full-gallery .gallery-item.tall{grid-row:span 2}
+    .full-gallery .gallery-item.wide{grid-column:span 2}
+
+    .gallery-cta{text-align:center;margin-top:var(--space-2xl);padding:var(--space-xl);background:var(--gradient-card);border:1px solid var(--bg-glass-border);border-radius:var(--radius-xl)}
+    .gallery-cta h3{margin-bottom:var(--space-sm)}
+    .gallery-cta p{margin-bottom:var(--space-md)}
+
+    @media(max-width:768px){.full-gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}}
+    @media(max-width:480px){.full-gallery{grid-template-columns:1fr;grid-auto-rows:220px}.full-gallery .gallery-item.wide{grid-column:span 1}.full-gallery .gallery-item.tall{grid-row:span 1}}
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader"><div class="loader-content"><img src="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png" alt="CRG" class="loader-logo"><div class="loader-bar"></div></div></div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand"><img src="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png" alt="CRG Logo"><div class="nav-brand-text">Capital Runners<span>Gandhinagar</span></div></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a><a href="about.html">About Us</a><a href="gallery.html" class="active">Gallery</a><a href="events.html">Events</a><a href="blog.html">Blog</a><a href="collaborate.html">Collaborate</a><a href="contact.html">Contact</a>
+        <a href="https://wa.me/919227157567?text=Hello" target="_blank" class="nav-cta"><i class="fab fa-whatsapp"></i> Join Now</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <span class="label">Gallery</span>
+      <h1>Our <span class="text-gradient">Moments</span></h1>
+      <p>Captured highlights from training sessions, community events, and marathon triumphs.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery-filters reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="training">Training</button>
+        <button class="filter-btn" data-filter="events">Events</button>
+        <button class="filter-btn" data-filter="marathon">Marathons</button>
+        <button class="filter-btn" data-filter="videos">Videos</button>
+      </div>
+
+      <div class="full-gallery reveal-scale">
+        <div class="gallery-item tall" data-category="training">
+          <img src="https://static.wixstatic.com/media/35336a_180b4c84941b416ebf317192ebce0171~mv2.jpg" alt="Group Run" loading="lazy">
+        </div>
+        <div class="gallery-item" data-category="events">
+          <img src="https://static.wixstatic.com/media/35336a_f23b0231f5544828af0d6fefbff84ec9~mv2.jpg" alt="Morning Session" loading="lazy">
+        </div>
+        <div class="gallery-item" data-category="events">
+          <img src="https://static.wixstatic.com/media/35336a_4c0eaa36050a407f83170c96aeec8c0f~mv2.jpg" alt="Community Event" loading="lazy">
+        </div>
+        <div class="gallery-item" data-category="training">
+          <img src="https://static.wixstatic.com/media/35336a_c44d5011fb794f30822eacd9e737fe20~mv2.jpg" alt="Runner" loading="lazy">
+        </div>
+        <div class="gallery-item wide" data-category="videos">
+          <video src="https://video.wixstatic.com/video/35336a_a2b5b2c2a7d0402d9f3308a699db4c23/1080p/mp4/file.mp4" autoplay muted loop playsinline></video>
+        </div>
+        <div class="gallery-item" data-category="marathon">
+          <img src="https://static.wixstatic.com/media/35336a_9a87935491a74d75b2c85531512b4304~mv2.jpg" alt="Marathon" loading="lazy">
+        </div>
+        <div class="gallery-item tall" data-category="events">
+          <img src="https://static.wixstatic.com/media/35336a_cdd17d1d35a6440690813aa4ff9918dc~mv2.jpeg" alt="Event" loading="lazy">
+        </div>
+        <div class="gallery-item" data-category="marathon">
+          <img src="https://static.wixstatic.com/media/35336a_f3ed1d4ffc9942958daec867e58ebf90~mv2.jpg" alt="Team Photo" loading="lazy">
+        </div>
+        <div class="gallery-item" data-category="training">
+          <img src="https://static.wixstatic.com/media/35336a_bfc165f079914f18b06be6eaae1a9de6~mv2.jpg" alt="Training" loading="lazy">
+        </div>
+        <div class="gallery-item" data-category="events">
+          <img src="https://static.wixstatic.com/media/35336a_42b9689a85d94aeead1505e702f597d9~mv2.jpg" alt="Celebration" loading="lazy">
+        </div>
+        <div class="gallery-item wide" data-category="videos">
+          <video src="https://video.wixstatic.com/video/11062b_236ca841fe6644b7973d4ead0d1ab038/1080p/mp4/file.mp4" autoplay muted loop playsinline></video>
+        </div>
+        <div class="gallery-item" data-category="training">
+          <img src="https://static.wixstatic.com/media/35336a_055621b77e814154afbfa419926ee143~mv2.jpg" alt="Training" loading="lazy">
+        </div>
+        <div class="gallery-item" data-category="marathon">
+          <img src="https://static.wixstatic.com/media/35336a_d5b4b04d77be455c8bb224e78b669ee9~mv2.jpg" alt="Marathon Event" loading="lazy">
+        </div>
+        <div class="gallery-item" data-category="events">
+          <img src="https://static.wixstatic.com/media/35336a_e2fee95563ff496aa3a2e359860f8208~mv2.jpg" alt="Event" loading="lazy">
+        </div>
+        <div class="gallery-item" data-category="marathon">
+          <img src="https://static.wixstatic.com/media/35336a_a703406a6bd64c68a8aad75079b2b183~mv2.jpg" alt="Marathon" loading="lazy">
+        </div>
+        <div class="gallery-item" data-category="events">
+          <img src="https://static.wixstatic.com/media/35336a_ba6a22f73dbc41d6b64dfdd95d5837d4~mv2.jpg" alt="Event" loading="lazy">
+        </div>
+      </div>
+
+      <div class="gallery-cta reveal">
+        <h3>Follow Us on Instagram</h3>
+        <p>See more daily updates and behind-the-scenes moments.</p>
+        <a href="https://www.instagram.com/capital_runners_gandhinagar/" target="_blank" class="btn btn-primary magnetic">
+          <i class="fab fa-instagram btn-icon"></i> @capital_runners_gandhinagar
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png" alt="CRG Logo"><p>Gandhinagar's first organised running community. Perspire &amp; Inspire.</p><div class="footer-social"><a href="https://www.facebook.com/profile.php?id=61558699561182" target="_blank"><i class="fab fa-facebook-f"></i></a><a href="https://www.instagram.com/capital_runners_gandhinagar/" target="_blank"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/in/capital-runners-gandhinagar-5964693b2/" target="_blank"><i class="fab fa-linkedin-in"></i></a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><a href="about.html">About Us</a><a href="gallery.html">Gallery</a><a href="events.html">Events</a><a href="blog.html">Blog</a></div>
+        <div class="footer-col"><h4>More</h4><a href="collaborate.html">Collaborate</a><a href="contact.html">Contact Us</a><a href="fuel-calculator.html">Fuel Calculator</a></div>
+        <div class="footer-col footer-contact"><h4>Get In Touch</h4><a href="mailto:capitalrunnersgnr@gmail.com"><span class="icon"><i class="fas fa-envelope"></i></span>capitalrunnersgnr@gmail.com</a><a href="https://wa.me/919227157567?text=Hello" target="_blank"><span class="icon"><i class="fab fa-whatsapp"></i></span>+91 92271-57567</a></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; <span class="current-year">2025</span> Capital Runners Gandhinagar.</p><p>Designed with ❤️ by CRG Web Team</p></div>
+    </div>
+  </footer>
+  <a href="https://wa.me/919227157567?text=Hello" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+  <button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Gallery filtering
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.gallery-item').forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.style.display = '';
+            item.style.animation = 'scale-in 0.4s ease forwards';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

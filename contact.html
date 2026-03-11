@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Capital Runners Gandhinagar</title>
+  <meta name="description" content="Get in touch with Capital Runners Gandhinagar. Reach out via email, WhatsApp, or visit us at GIFT City, Gandhinagar.">
+  <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .page-hero{min-height:50vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:var(--nav-height);background:var(--gradient-hero);position:relative;overflow:hidden}
+    .page-hero::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(233,30,99,0.1) 0%,transparent 70%);top:-200px;right:-200px;border-radius:50%}
+    .page-hero-content{position:relative;z-index:1;animation:fade-in-up .8s ease}
+    .page-hero .label{font-family:var(--font-accent);font-size:.85rem;font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:3px;margin-bottom:var(--space-sm);display:block}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:start}
+    .contact-info-cards{display:flex;flex-direction:column;gap:var(--space-md)}
+    .contact-card{display:flex;align-items:flex-start;gap:var(--space-md);padding:var(--space-lg);border-radius:var(--radius-lg);background:var(--gradient-card);border:1px solid var(--bg-glass-border);transition:var(--transition-base)}
+    .contact-card:hover{border-color:rgba(255,255,255,0.15);transform:translateX(5px)}
+    .contact-card-icon{width:50px;height:50px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+    .contact-card:nth-child(1) .contact-card-icon{background:rgba(233,30,99,0.15);color:var(--primary)}
+    .contact-card:nth-child(2) .contact-card-icon{background:rgba(37,211,102,0.15);color:#25D366}
+    .contact-card:nth-child(3) .contact-card-icon{background:rgba(124,77,255,0.15);color:var(--secondary)}
+    .contact-card h4{font-size:1rem;margin-bottom:.3rem}
+    .contact-card p,.contact-card a{font-size:.95rem;color:var(--text-secondary)}
+    .contact-card a:hover{color:var(--primary)}
+
+    .contact-form-wrapper{padding:var(--space-xl);border-radius:var(--radius-xl);background:var(--gradient-card);border:1px solid var(--bg-glass-border)}
+    .contact-form-wrapper h3{margin-bottom:var(--space-lg);font-size:1.4rem}
+    .form-group{margin-bottom:var(--space-md)}
+    .form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--text-secondary);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:1px}
+    .form-group input,.form-group textarea{width:100%;padding:.9rem 1.2rem;background:rgba(255,255,255,0.05);border:1px solid var(--bg-glass-border);border-radius:var(--radius-md);color:var(--text-primary);font-size:.95rem;transition:var(--transition-base)}
+    .form-group input:focus,.form-group textarea:focus{border-color:var(--primary);background:rgba(233,30,99,0.05)}
+    .form-group textarea{min-height:120px;resize:vertical}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md)}
+
+    .social-connect{display:flex;gap:var(--space-md);margin-top:var(--space-xl)}
+    .social-card{flex:1;display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:var(--space-lg);border-radius:var(--radius-lg);background:var(--gradient-card);border:1px solid var(--bg-glass-border);transition:var(--transition-base);text-align:center}
+    .social-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+    .social-card i{font-size:2rem}
+    .social-card span{font-size:.85rem;font-weight:600;color:var(--text-secondary)}
+    .social-card:nth-child(1):hover{border-color:#4267B2;color:#4267B2}
+    .social-card:nth-child(2):hover{border-color:#E4405F;color:#E4405F}
+    .social-card:nth-child(3):hover{border-color:#0077B5;color:#0077B5}
+
+    @media(max-width:768px){.contact-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.social-connect{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader"><div class="loader-content"><img src="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png" alt="CRG" class="loader-logo"><div class="loader-bar"></div></div></div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand"><img src="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png" alt="CRG"><div class="nav-brand-text">Capital Runners<span>Gandhinagar</span></div></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a><a href="about.html">About Us</a><a href="gallery.html">Gallery</a><a href="events.html">Events</a><a href="blog.html">Blog</a><a href="collaborate.html">Collaborate</a><a href="contact.html" class="active">Contact</a>
+        <a href="https://wa.me/919227157567?text=Hello" target="_blank" class="nav-cta"><i class="fab fa-whatsapp"></i> Join Now</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <span class="label">Contact Us</span>
+      <h1>Connect <span class="text-gradient">With Us</span></h1>
+      <p>Have questions? Want to join the pack? We'd love to hear from you.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info-cards stagger-children">
+          <div class="contact-card card-shine">
+            <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email Us</h4>
+              <a href="mailto:capitalrunnersgnr@gmail.com">capitalrunnersgnr@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-card card-shine">
+            <div class="contact-card-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <h4>WhatsApp</h4>
+              <a href="https://wa.me/919227157567?text=Hello" target="_blank">+91 92271-57567</a>
+              <p style="font-size:.8rem;margin-top:.3rem;color:var(--text-muted)">Tap to chat instantly</p>
+            </div>
+          </div>
+          <div class="contact-card card-shine">
+            <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Find Us</h4>
+              <a href="https://maps.app.goo.gl/J3andrqRMkSweria9" target="_blank">Gate 5, Mahatma Mandir, Gandhinagar</a>
+              <p style="font-size:.8rem;margin-top:.3rem;color:var(--text-muted)">GIFT City Area</p>
+            </div>
+          </div>
+
+          <div class="social-connect">
+            <a href="https://www.facebook.com/profile.php?id=61558699561182" target="_blank" class="social-card">
+              <i class="fab fa-facebook-f"></i>
+              <span>Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/capital_runners_gandhinagar/" target="_blank" class="social-card">
+              <i class="fab fa-instagram"></i>
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.linkedin.com/in/capital-runners-gandhinagar-5964693b2/" target="_blank" class="social-card">
+              <i class="fab fa-linkedin-in"></i>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper reveal-right">
+          <h3>Send Us a <span class="text-gradient">Message</span></h3>
+          <form id="contactForm" onsubmit="handleContactSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="john@example.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" placeholder="How can we help?">
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Tell us more..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary magnetic" style="width:100%;justify-content:center;">
+              <i class="fas fa-paper-plane btn-icon"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="https://static.wixstatic.com/media/35336a_b87a07a3b8af471893b7c0b1c30907a8~mv2.png" alt="CRG Logo"><p>Gandhinagar's first organised running community.</p><div class="footer-social"><a href="https://www.facebook.com/profile.php?id=61558699561182" target="_blank"><i class="fab fa-facebook-f"></i></a><a href="https://www.instagram.com/capital_runners_gandhinagar/" target="_blank"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/in/capital-runners-gandhinagar-5964693b2/" target="_blank"><i class="fab fa-linkedin-in"></i></a></div></div>
+        <div class="footer-col"><h4>Quick Links</h4><a href="about.html">About Us</a><a href="gallery.html">Gallery</a><a href="events.html">Events</a><a href="blog.html">Blog</a></div>
+        <div class="footer-col"><h4>More</h4><a href="collaborate.html">Collaborate</a><a href="contact.html">Contact Us</a><a href="fuel-calculator.html">Fuel Calculator</a></div>
+        <div class="footer-col footer-contact"><h4>Get In Touch</h4><a href="mailto:capitalrunnersgnr@gmail.com"><span class="icon"><i class="fas fa-envelope"></i></span>capitalrunnersgnr@gmail.com</a><a href="https://wa.me/919227157567?text=Hello" target="_blank"><span class="icon"><i class="fab fa-whatsapp"></i></span>+91 92271-57567</a></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; <span class="current-year">2025</span> Capital Runners Gandhinagar.</p><p>Designed with ❤️ by CRG Web Team</p></div>
+    </div>
+  </footer>
+  <a href="https://wa.me/919227157567?text=Hello" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+  <button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+
+  <script src="js/navbar.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const message = document.getElementById('message').value;
+      const whatsappMsg = encodeURIComponent(`Hello CRG! I'm ${name}. ${message}`);
+      window.open(`https://wa.me/919227157567?text=${whatsappMsg}`, '_blank');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
